@@ -1,0 +1,454 @@
+{
+    "name": "pl_bronze",
+    "objectId": "f2350bb8-53a2-4a1a-9e6a-2dd061f31c13",
+    "properties": {
+        "activities": [
+            {
+                "name": "Copy_NBU_USD",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "typeProperties": {
+                    "source": {
+                        "type": "RestSource",
+                        "additionalColumns": [
+                            {
+                                "name": "_source_system",
+                                "value": "NBU_API"
+                            },
+                            {
+                                "name": "_loaded_at",
+                                "value": {
+                                    "value": "@utcNow()",
+                                    "type": "Expression"
+                                }
+                            }
+                        ],
+                        "httpRequestTimeout": "00:01:40",
+                        "requestInterval": "00.00:00:00.010",
+                        "requestMethod": "GET",
+                        "paginationRules": {
+                            "supportRFC5988": "true"
+                        },
+                        "datasetSettings": {
+                            "annotations": [],
+                            "type": "RestResource",
+                            "typeProperties": {
+                                "relativeUrl": {
+                                    "value": "@concat('/NBU_Exchange/exchange_site?start=20240101&end=', formatDateTime(utcNow(), 'yyyyMMdd'), '&valcode=usd&json')\n",
+                                    "type": "Expression"
+                                }
+                            },
+                            "schema": [],
+                            "externalReferences": {
+                                "connection": "a0990491-2bc2-412d-b70b-731acba94d9d"
+                            }
+                        }
+                    },
+                    "sink": {
+                        "type": "LakehouseTableSink",
+                        "tableActionOption": "OverwriteSchema",
+                        "partitionOption": "None",
+                        "applyVOrder": false,
+                        "enableTimestampNtz": false,
+                        "datasetSettings": {
+                            "annotations": [],
+                            "linkedService": {
+                                "name": "lh_bronze",
+                                "properties": {
+                                    "annotations": [],
+                                    "type": "Lakehouse",
+                                    "typeProperties": {
+                                        "workspaceId": "c381c134-56c7-4ce4-80ee-7cc1dc9eafab",
+                                        "artifactId": "6976479e-2585-4841-9e66-1828336c4fc2",
+                                        "rootFolder": "Tables"
+                                    }
+                                }
+                            },
+                            "type": "LakehouseTable",
+                            "schema": [],
+                            "typeProperties": {
+                                "schema": "dbo",
+                                "table": "nbu_rates_usd"
+                            }
+                        }
+                    },
+                    "enableStaging": false,
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "typeConversion": true,
+                        "typeConversionSettings": {
+                            "allowDataTruncation": true,
+                            "treatBooleanAsNumber": false
+                        },
+                        "columnFlattenSettings": {
+                            "treatArrayAsString": false,
+                            "treatStructAsString": false,
+                            "flattenColumnDelimiter": "."
+                        }
+                    }
+                }
+            },
+            {
+                "name": "Copy_NBU_PLN",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "typeProperties": {
+                    "source": {
+                        "type": "RestSource",
+                        "additionalColumns": [
+                            {
+                                "name": "_source_system",
+                                "value": "NBU_API"
+                            },
+                            {
+                                "name": "_loaded_at",
+                                "value": {
+                                    "value": "@utcNow()",
+                                    "type": "Expression"
+                                }
+                            }
+                        ],
+                        "httpRequestTimeout": "00:01:40",
+                        "requestInterval": "00.00:00:00.010",
+                        "requestMethod": "GET",
+                        "paginationRules": {
+                            "supportRFC5988": "true"
+                        },
+                        "datasetSettings": {
+                            "annotations": [],
+                            "type": "RestResource",
+                            "typeProperties": {
+                                "relativeUrl": {
+                                    "value": "@concat('/NBU_Exchange/exchange_site?start=20230101&end=', formatDateTime(utcNow(), 'yyyyMMdd'), '&valcode=pln&json')\n",
+                                    "type": "Expression"
+                                }
+                            },
+                            "schema": [],
+                            "externalReferences": {
+                                "connection": "a0990491-2bc2-412d-b70b-731acba94d9d"
+                            }
+                        }
+                    },
+                    "sink": {
+                        "type": "LakehouseTableSink",
+                        "tableActionOption": "OverwriteSchema",
+                        "partitionOption": "None",
+                        "applyVOrder": false,
+                        "enableTimestampNtz": false,
+                        "datasetSettings": {
+                            "annotations": [],
+                            "linkedService": {
+                                "name": "lh_bronze",
+                                "properties": {
+                                    "annotations": [],
+                                    "type": "Lakehouse",
+                                    "typeProperties": {
+                                        "workspaceId": "c381c134-56c7-4ce4-80ee-7cc1dc9eafab",
+                                        "artifactId": "6976479e-2585-4841-9e66-1828336c4fc2",
+                                        "rootFolder": "Tables"
+                                    }
+                                }
+                            },
+                            "type": "LakehouseTable",
+                            "schema": [],
+                            "typeProperties": {
+                                "schema": "dbo",
+                                "table": "nbu_rates_pln"
+                            }
+                        }
+                    },
+                    "enableStaging": false,
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "typeConversion": true,
+                        "typeConversionSettings": {
+                            "allowDataTruncation": true,
+                            "treatBooleanAsNumber": false
+                        },
+                        "columnFlattenSettings": {
+                            "treatArrayAsString": false,
+                            "treatStructAsString": false,
+                            "flattenColumnDelimiter": "."
+                        }
+                    }
+                }
+            },
+            {
+                "name": "Lookup_Control_Table",
+                "type": "Lookup",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "typeProperties": {
+                    "source": {
+                        "type": "LakehouseTableSource"
+                    },
+                    "firstRowOnly": false,
+                    "datasetSettings": {
+                        "annotations": [],
+                        "linkedService": {
+                            "name": "lh_bronze",
+                            "properties": {
+                                "annotations": [],
+                                "type": "Lakehouse",
+                                "typeProperties": {
+                                    "workspaceId": "c381c134-56c7-4ce4-80ee-7cc1dc9eafab",
+                                    "artifactId": "6976479e-2585-4841-9e66-1828336c4fc2",
+                                    "rootFolder": "Tables"
+                                }
+                            }
+                        },
+                        "type": "LakehouseTable",
+                        "schema": [],
+                        "typeProperties": {
+                            "schema": "dbo",
+                            "table": "ctl_tables"
+                        }
+                    }
+                }
+            },
+            {
+                "name": "ForEach_ShopDB_Table",
+                "type": "ForEach",
+                "dependsOn": [
+                    {
+                        "activity": "Filter_Active_Tables",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "typeProperties": {
+                    "items": {
+                        "value": "@activity('Filter_Active_Tables').output.Value\n\n",
+                        "type": "Expression"
+                    },
+                    "isSequential": true,
+                    "activities": [
+                        {
+                            "name": "If_Is_Incremental",
+                            "type": "IfCondition",
+                            "dependsOn": [],
+                            "typeProperties": {
+                                "expression": {
+                                    "value": "@equals(item().load_type, 'incremental')\n\n",
+                                    "type": "Expression"
+                                },
+                                "ifFalseActivities": [
+                                    {
+                                        "name": "Copy_Full",
+                                        "type": "Copy",
+                                        "dependsOn": [],
+                                        "policy": {
+                                            "timeout": "0.12:00:00",
+                                            "retry": 0,
+                                            "retryIntervalInSeconds": 30,
+                                            "secureOutput": false,
+                                            "secureInput": false
+                                        },
+                                        "typeProperties": {
+                                            "source": {
+                                                "type": "PostgreSqlSource",
+                                                "query": {
+                                                    "value": "@concat('SELECT *, ''', item().source_schema, '.', item().source_table, ''' AS _source_table, CURRENT_TIMESTAMP AS _loaded_at FROM ', item().source_schema, '.', item().source_table)\n",
+                                                    "type": "Expression"
+                                                },
+                                                "queryTimeout": "02:00:00",
+                                                "datasetSettings": {
+                                                    "annotations": [],
+                                                    "type": "PostgreSqlTable",
+                                                    "schema": [],
+                                                    "externalReferences": {
+                                                        "connection": "b593d509-ff63-4d8d-81f5-1f18fe40e8f9"
+                                                    }
+                                                }
+                                            },
+                                            "sink": {
+                                                "type": "LakehouseTableSink",
+                                                "tableActionOption": "OverwriteSchema",
+                                                "partitionOption": "None",
+                                                "applyVOrder": false,
+                                                "enableTimestampNtz": false,
+                                                "datasetSettings": {
+                                                    "annotations": [],
+                                                    "linkedService": {
+                                                        "name": "lh_bronze",
+                                                        "properties": {
+                                                            "annotations": [],
+                                                            "type": "Lakehouse",
+                                                            "typeProperties": {
+                                                                "workspaceId": "c381c134-56c7-4ce4-80ee-7cc1dc9eafab",
+                                                                "artifactId": "6976479e-2585-4841-9e66-1828336c4fc2",
+                                                                "rootFolder": "Tables"
+                                                            }
+                                                        }
+                                                    },
+                                                    "type": "LakehouseTable",
+                                                    "schema": [],
+                                                    "typeProperties": {
+                                                        "schema": "dbo",
+                                                        "table": {
+                                                            "value": "@item().target_table",
+                                                            "type": "Expression"
+                                                        }
+                                                    }
+                                                }
+                                            },
+                                            "enableStaging": false,
+                                            "translator": {
+                                                "type": "TabularTranslator",
+                                                "typeConversion": true,
+                                                "typeConversionSettings": {
+                                                    "allowDataTruncation": true,
+                                                    "treatBooleanAsNumber": false
+                                                }
+                                            }
+                                        }
+                                    }
+                                ],
+                                "ifTrueActivities": [
+                                    {
+                                        "name": "Copy_Incremental",
+                                        "type": "Copy",
+                                        "dependsOn": [],
+                                        "policy": {
+                                            "timeout": "0.12:00:00",
+                                            "retry": 0,
+                                            "retryIntervalInSeconds": 30,
+                                            "secureOutput": false,
+                                            "secureInput": false
+                                        },
+                                        "typeProperties": {
+                                            "source": {
+                                                "type": "PostgreSqlSource",
+                                                "query": {
+                                                    "value": "@concat('SELECT *, ''', item().source_schema, '.', item().source_table, ''' AS _source_table, CURRENT_TIMESTAMP AS _loaded_at FROM ', item().source_schema, '.', item().source_table, ' WHERE ', item().watermark_column, ' > ''', item().last_watermark, '''')\n",
+                                                    "type": "Expression"
+                                                },
+                                                "queryTimeout": "02:00:00",
+                                                "datasetSettings": {
+                                                    "annotations": [],
+                                                    "type": "PostgreSqlTable",
+                                                    "schema": [],
+                                                    "externalReferences": {
+                                                        "connection": "b593d509-ff63-4d8d-81f5-1f18fe40e8f9"
+                                                    }
+                                                }
+                                            },
+                                            "sink": {
+                                                "type": "LakehouseTableSink",
+                                                "tableActionOption": "Append",
+                                                "partitionOption": "None",
+                                                "applyVOrder": false,
+                                                "enableTimestampNtz": false,
+                                                "datasetSettings": {
+                                                    "annotations": [],
+                                                    "linkedService": {
+                                                        "name": "lh_bronze",
+                                                        "properties": {
+                                                            "annotations": [],
+                                                            "type": "Lakehouse",
+                                                            "typeProperties": {
+                                                                "workspaceId": "c381c134-56c7-4ce4-80ee-7cc1dc9eafab",
+                                                                "artifactId": "6976479e-2585-4841-9e66-1828336c4fc2",
+                                                                "rootFolder": "Tables"
+                                                            }
+                                                        }
+                                                    },
+                                                    "type": "LakehouseTable",
+                                                    "schema": [],
+                                                    "typeProperties": {
+                                                        "schema": "dbo",
+                                                        "table": {
+                                                            "value": "@item().target_table\n",
+                                                            "type": "Expression"
+                                                        }
+                                                    }
+                                                }
+                                            },
+                                            "enableStaging": false,
+                                            "translator": {
+                                                "type": "TabularTranslator",
+                                                "typeConversion": true,
+                                                "typeConversionSettings": {
+                                                    "allowDataTruncation": true,
+                                                    "treatBooleanAsNumber": false
+                                                }
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "name": "Filter_Active_Tables",
+                "type": "Filter",
+                "dependsOn": [
+                    {
+                        "activity": "Lookup_Control_Table",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "typeProperties": {
+                    "items": {
+                        "value": "@activity('Lookup_Control_Table').output.value",
+                        "type": "Expression"
+                    },
+                    "condition": {
+                        "value": "@equals(item().is_active, true)",
+                        "type": "Expression"
+                    }
+                }
+            },
+            {
+                "name": "Update_Control_Table",
+                "type": "TridentNotebook",
+                "dependsOn": [
+                    {
+                        "activity": "ForEach_ShopDB_Table",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "typeProperties": {
+                    "notebookId": "b2f6a74b-5900-4541-b221-827fbd7bac4d",
+                    "workspaceId": "c381c134-56c7-4ce4-80ee-7cc1dc9eafab"
+                }
+            }
+        ],
+        "lastModifiedByObjectId": "0c2de938-727a-4131-9a9b-73f0f8ed92e7",
+        "lastPublishTime": "2026-11-28T19:28:08Z"
+    }
+}

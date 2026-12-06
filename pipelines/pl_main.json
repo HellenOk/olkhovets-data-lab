@@ -1,0 +1,77 @@
+{
+    "name": "pl_main",
+    "objectId": "f18e9c08-72a1-4393-b12b-ba94e8f95864",
+    "properties": {
+        "activities": [
+            {
+                "name": "Run_Bronze",
+                "type": "InvokePipeline",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 300,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "typeProperties": {
+                    "waitOnCompletion": true,
+                    "operationType": "InvokeFabricPipeline",
+                    "pipelineId": "f2350bb8-53a2-4a1a-9e6a-2dd061f31c13",
+                    "workspaceId": "c381c134-56c7-4ce4-80ee-7cc1dc9eafab"
+                },
+                "externalReferences": {
+                    "connection": "7b053027-43e3-44d5-9318-52cf637d59a8"
+                }
+            },
+            {
+                "name": "Run_Silver",
+                "type": "TridentNotebook",
+                "dependsOn": [
+                    {
+                        "activity": "Run_Bronze",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "typeProperties": {
+                    "notebookId": "ae11c42d-5600-40a9-8945-53eaa68d887d",
+                    "workspaceId": "c381c134-56c7-4ce4-80ee-7cc1dc9eafab"
+                }
+            },
+            {
+                "name": "Run_Gold",
+                "type": "TridentNotebook",
+                "dependsOn": [
+                    {
+                        "activity": "Run_Silver",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "typeProperties": {
+                    "notebookId": "b9b605f0-854b-4f87-8ee7-90233f1c21a2",
+                    "workspaceId": "c381c134-56c7-4ce4-80ee-7cc1dc9eafab"
+                }
+            }
+        ],
+        "lastModifiedByObjectId": "0c2de938-727a-4131-9a9b-73f0f8ed92e7",
+        "lastPublishTime": "2026-11-29T16:52:41Z"
+    }
+}
