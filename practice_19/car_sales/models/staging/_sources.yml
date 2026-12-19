@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: "Сирі вивантаження з CRM мережі автосалонів за січень–червень 2026 року"
+    tables:
+      - name: sales
+        description: "Сирі дані про продані автомобілі (один рядок — одна угода)"
+      - name: payments
+        description: "Сирі дані про платежі за угодами (один рядок — один платіж)"
+

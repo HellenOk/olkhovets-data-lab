@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: dim_car
+    description: "Довідник автомобілів із продажів та платежів (один рядок — одна унікальна пара марки та моделі)"
+  - name: dim_showroom
+    description: "Довідник автосалонів мережі з прив'язкою до регіонів (один рядок — один автосалон)"
+  - name: fct_sales
+    description: "Таблиця фактів продажів автомобілів (один рядок — одна укладена угода продажу)"
+    columns:
+      - name: sale_id
+        description: "Унікальний ідентифікатор угоди продажу"
+      - name: sale_date
+        description: "Дата укладання договору продажу"
+      - name: delivery_date
+        description: "Дата видачі автомобіля покупцю (NULL, якщо авто ще не видано)"
+      - name: car_key
+        description: "Сурогатний ключ автомобіля (посилання на dim_car)"
+      - name: showroom_key
+        description: "Сурогатний ключ автосалону (посилання на dim_showroom)"
+      - name: customer_id
+        description: "Ідентифікатор покупця"
+      - name: payment_type
+        description: "Тип оплати угоди: full_payment (повна оплата) або credit (кредит)"
+      - name: sale_price
+        description: "Остаточна ціна продажу автомобіля після знижки, грн"
+      - name: discount
+        description: "Сума наданої знижки, грн"
+  - name: brand_monthly_revenue
+    description: "Вітрина щомісячної виручки за марками автомобілів (один рядок — одна марка в конкретному місяці продажу)"
+    columns:
+      - name: brand
+        description: "Марка автомобіля"
+      - name: sales_month
+        description: "Перший день місяця продажу (тип date)"
+      - name: cars_sold
+        description: "Кількість проданих автомобілів марки за місяць"
+      - name: revenue
+        description: "Загальна виручка від продажів марки за місяць, грн"
